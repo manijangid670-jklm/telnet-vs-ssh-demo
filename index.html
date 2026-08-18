@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telnet vs SSH Security Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>🔐 Securing Remote Access</h1>
+    <p>Telnet vs SSH — Practical Security Demonstration</p>
+</header>
+
+<main>
+
+    <!-- LOGIN -->
+    <section class="card">
+        <h2>👤 Enter Login Details</h2>
+
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Example: admin">
+
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Example: 12345">
+
+        <div class="buttons">
+            <button class="telnet-btn" onclick="sendTelnet()">
+                🔴 Send via Telnet
+            </button>
+
+            <button class="ssh-btn" onclick="sendSSH()">
+                🟢 Send via SSH
+            </button>
+        </div>
+    </section>
+
+
+    <!-- NETWORK -->
+    <section class="card">
+
+        <h2>🌐 Remote Access Communication</h2>
+
+        <div class="network">
+
+            <div class="device">
+                👤
+                <strong>User</strong>
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="device">
+                🌐
+                <strong>Network</strong>
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="device attacker">
+                ⚠️
+                <strong>Attacker</strong>
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="device">
+                🖥️
+                <strong>Server</strong>
+            </div>
+
+            <div id="packet">📦</div>
+
+        </div>
+
+        <div id="status" class="status">
+            Choose Telnet or SSH to start the demonstration.
+        </div>
+
+    </section>
+
+
+    <!-- ATTACKER -->
+    <section class="card">
+
+        <h2>👀 What Can the Attacker See?</h2>
+
+        <div id="result" class="result">
+            Waiting for network traffic...
+        </div>
+
+    </section>
+
+
+    <!-- EXPLANATION -->
+    <section class="card">
+
+        <h2>💡 What is Happening?</h2>
+
+        <div id="explanation">
+
+            <p>
+                <b>Telnet:</b>
+                Communication is transmitted without encryption.
+                If traffic is captured, sensitive information may be readable.
+            </p>
+
+            <p>
+                <b>SSH:</b>
+                Communication is protected using encryption.
+                Captured traffic does not directly reveal the original information.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SECURITY RESULT -->
+    <section class="card">
+
+        <h2>🛡️ Security Result</h2>
+
+        <div id="security" class="security">
+            Select a protocol to see its security result.
+        </div>
+
+    </section>
+
+
+    <!-- COMPARISON -->
+    <section class="card">
+
+        <h2>⚔️ Telnet vs SSH</h2>
+
+        <table>
+
+            <tr>
+                <th>Feature</th>
+                <th>Telnet</th>
+                <th>SSH</th>
+            </tr>
+
+            <tr>
+                <td>Port</td>
+                <td>23</td>
+                <td>22</td>
+            </tr>
+
+            <tr>
+                <td>Encryption</td>
+                <td>❌ No</td>
+                <td>✅ Yes</td>
+            </tr>
+
+            <tr>
+                <td>Data</td>
+                <td>Plain Text</td>
+                <td>Encrypted</td>
+            </tr>
+
+            <tr>
+                <td>Authentication</td>
+                <td>Basic</td>
+                <td>Stronger</td>
+            </tr>
+
+            <tr>
+                <td>Security</td>
+                <td>🔴 Low</td>
+                <td>🟢 High</td>
+            </tr>
+
+        </table>
+
+    </section>
+
+
+    <!-- KEY TAKEAWAY -->
+    <section class="card takeaway">
+
+        <h2>🎯 Key Takeaway</h2>
+
+        <p>🔴 <b>Telnet</b> = Remote access without encryption</p>
+
+        <p>🟢 <b>SSH</b> = Secure remote access with encryption</p>
+
+        <p>
+            Therefore, SSH is preferred for secure remote administration.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    Cyber Security Presentation | Telnet vs SSH
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

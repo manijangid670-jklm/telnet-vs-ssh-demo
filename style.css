@@ -1,0 +1,311 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fa;
+    color: #172b4d;
+}
+
+header {
+    background: #172f55;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 18px;
+}
+
+main {
+    width: 90%;
+    max-width: 1050px;
+    margin: 30px auto;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.card h2 {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+button {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.telnet-btn {
+    background: #d9534f;
+}
+
+.ssh-btn {
+    background: #28a745;
+}
+
+
+/* NETWORK */
+
+.network {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    min-height: 180px;
+}
+
+.device {
+    background: #eef3f8;
+
+    border: 2px solid #172b4d;
+
+    border-radius: 10px;
+
+    padding: 18px;
+
+    text-align: center;
+
+    min-width: 115px;
+
+    font-size: 30px;
+
+    z-index: 2;
+}
+
+.device strong {
+    display: block;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.attacker {
+    border-color: #d9534f;
+}
+
+.arrow {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+#packet {
+    position: absolute;
+
+    left: 5%;
+
+    top: 65px;
+
+    font-size: 28px;
+
+    display: none;
+
+    z-index: 5;
+}
+
+.telnet-packet {
+    display: block !important;
+    animation: movePacket 3s linear forwards;
+}
+
+.ssh-packet {
+    display: block !important;
+    animation: movePacket 3s linear forwards;
+}
+
+@keyframes movePacket {
+
+    0% {
+        left: 5%;
+    }
+
+    25% {
+        left: 30%;
+    }
+
+    50% {
+        left: 52%;
+    }
+
+    75% {
+        left: 72%;
+    }
+
+    100% {
+        left: 91%;
+    }
+}
+
+
+/* STATUS */
+
+.status {
+    text-align: center;
+
+    margin-top: 15px;
+
+    padding: 12px;
+
+    border-radius: 7px;
+
+    background: #eef3f8;
+
+    font-weight: bold;
+}
+
+
+/* RESULT */
+
+.result {
+    min-height: 130px;
+
+    padding: 20px;
+
+    border-radius: 8px;
+
+    font-family: monospace;
+
+    font-size: 17px;
+
+    line-height: 1.7;
+
+    background: #f1f1f1;
+}
+
+.telnet-result {
+    background: #ffe5e5;
+    border-left: 6px solid #d9534f;
+}
+
+.ssh-result {
+    background: #e5f7e9;
+    border-left: 6px solid #28a745;
+}
+
+
+/* SECURITY */
+
+.security {
+    padding: 20px;
+
+    border-radius: 8px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    background: #eef3f8;
+}
+
+.security-danger {
+    background: #ffe5e5;
+    border-left: 6px solid #d9534f;
+}
+
+.security-safe {
+    background: #e5f7e9;
+    border-left: 6px solid #28a745;
+}
+
+
+/* TABLE */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid #ddd;
+    padding: 13px;
+    text-align: center;
+}
+
+th {
+    background: #172f55;
+    color: white;
+}
+
+td {
+    background: #fafafa;
+}
+
+
+/* FOOTER */
+
+footer {
+    background: #172f55;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .network {
+        flex-direction: column;
+    }
+
+    .arrow {
+        transform: rotate(90deg);
+    }
+
+    #packet {
+        display: none !important;
+    }
+}
